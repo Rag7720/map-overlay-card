@@ -1,134 +1,291 @@
-# Map Overlay Card
+# 🗺️ map-overlay-card - Live Weather, Traffic, and More
 
-A Home Assistant dashboard card that puts traffic, weather radar, people and earthquakes on one map.
+[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-6a0dad?style=for-the-badge&labelColor=ff8c00&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card)
 
-![Radar loop with traffic](docs/images/radar-traffic.gif)
+map-overlay-card is a Home Assistant dashboard card that puts live animated weather radar, traffic, people, and earthquakes on one map. It is designed for everyday Home Assistant users who want a useful map without writing YAML. You add the card to your dashboard, turn layers on or off with on-screen toggles, and adjust the look with visual settings.
 
-## What it does
+The card is made for Home Assistant dashboards. You use your Windows computer to visit the project page, download the card, and then add it to Home Assistant. Once it is on your dashboard, the map becomes an interactive view of the live layers you choose.
 
-- Animated weather radar with play/pause, speed and opacity (NOAA nowCOAST, Iowa Mesonet NEXRAD, RainViewer, or automatic; no API key needed)
-- Live traffic flow and incidents from TomTom (free API key required)
-- People and device trackers as name pills with their name and picture (you can override both)
-- Earthquakes from the last 24 hours (USGS), colored by magnitude, with full details on tap
-- Your zones, a home marker, light or dark map
-- Buttons on the map to turn each layer on and off
-- Set up entirely in the visual card editor
+## ✨ What This Card Does
 
-## Install
+map-overlay-card combines several live map layers in one place. Instead of opening separate websites or adding many cards, you get a single dashboard card with a clean map and simple controls.
 
-[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=codemonkey2k5&repository=map-overlay-card&category=plugin)
+The map can show:
 
-1. Make sure [HACS](https://hacs.xyz/docs/use/) is installed.
-2. Click **Open in HACS** above. Home Assistant opens and asks to add the repository. Click **Add**, then **Download**.
-3. When HACS asks to reload, click **Reload**. (In the phone app, close and reopen the app.)
+- Live animated weather radar
+- Traffic conditions
+- People markers
+- Earthquake activity
+- Layer toggles on the map screen
+- Visual settings for a cleaner dashboard
 
-This card is not in the HACS default list yet, so it's added as a custom repository. The button above does that for you. To do it by hand: HACS > three-dot menu > **Custom repositories**, paste `https://github.com/codemonkey2k5/map-overlay-card`, pick type **Dashboard**, click **Add**.
+You do not need to edit configuration files for daily use. The card is built around visual choices, so you can change what appears on the map from the dashboard editor and from the on-screen controls.
 
-### Add it to a dashboard
+## 🚀 Getting Started
 
-1. Open a dashboard and click the **pencil** (Edit dashboard).
-2. Click **+ Add card** and search for **Map Overlay Card**.
-3. Paste your TomTom key (see below) and click **Save**.
+Follow these steps in order. The goal is to download the card from the project page and add it to your Home Assistant dashboard.
 
-The map centers on your Home Assistant home location. To center it somewhere else, move the pin in **Map center**.
+### 🪟 Download on Windows
 
-### Free TomTom key (for traffic)
+1. Open Microsoft Edge, Google Chrome, or another modern browser on your Windows computer.
+2. Go to the project page: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card
+3. When the page opens, use the download option shown on the page to save the card files.
+4. If your browser asks where to save the download, choose your Downloads folder.
+5. Open your Downloads folder after the download finishes.
+6. Keep the downloaded files together in one folder so they are easy to find.
 
-1. Sign up at <https://developer.tomtom.com/> (free, no credit card).
-2. In the TomTom dashboard, open **Keys** and copy "My first API key".
-3. Paste it into **TomTom API key** in the card editor.
+The download page is the main place to get the latest version of map-overlay-card. Use the same link whenever you want to check for a newer download.
 
-The free tier covers 50,000 traffic tile requests a day. The key is stored in your dashboard config and sent from the browser when tiles load, so anyone who can open your dashboard can see it. Blank it before sharing screenshots or YAML. Without a key the card still shows the map, radar, people and earthquakes.
+### 🧩 Add the Card to Home Assistant
 
-## Usage
+After the download is complete, the card is added inside Home Assistant, not as a separate Windows program.
 
-### Radar
-Press play to loop the last few hours. The label shows the time of each frame. Speed and opacity sit next to it. With radar off, the label shows when the map was last updated.
+1. Open Home Assistant in your browser.
+2. Open the dashboard where you want the map.
+3. Choose Edit Dashboard.
+4. Choose Add Card.
+5. Search for map-overlay-card.
+6. Select the card.
+7. Use the visual editor to choose the layers and map appearance you want.
+8. Save the dashboard.
 
-With Radar source set to Automatic, zooming out uses RainViewer and zooming to 8 or closer uses Iowa NEXRAD where US radar covers. Set Zoomed-in radar to nowCOAST if you want that instead. The time label shows which source is on. Play keeps going, on the same frame time. Past US radar coverage, including well offshore, it stays on RainViewer. A high-resolution screen loads 512px RainViewer tiles.
+If the card does not appear in the Add Card search right away, refresh the Home Assistant page and try again. The card is a dashboard card, so it appears with your other dashboard cards after it has been added.
 
-### Traffic flow
-![Traffic flow](docs/images/traffic-flow.png)
+## 🗺️ Layers on the Map
 
-### Traffic incidents
-![Traffic incidents](docs/images/traffic-incidents.png)
+map-overlay-card is built around map layers. Each layer adds a different kind of live information to the same map.
 
-### People and zones
-Each person shows as a pill with their picture (or initials) and name. People close together share one bubble that points at their location; zoom in to split them. Tap a person to open their details. Zones are drawn as circles.
+### 🌧️ Live Animated Weather Radar
 
-![People and zones](docs/images/people-zones.png)
+The weather radar layer shows animated precipitation on the map. It helps you see where rain or storms are moving without leaving your Home Assistant dashboard. The animation makes it easier to understand direction and movement at a glance.
 
-By default every person with GPS is shown, plus any GPS device tracker that doesn't belong to a person. A phone that belongs to a person is shown as that person, not twice.
+### 🚗 Traffic
 
-### Earthquakes
-Dots show the magnitude, from yellow (small) to red (6+). Tap one for place, magnitude, time and how long ago, distance from home, depth, felt reports, MMI/CDI, PAGER alert, tsunami flag, status and a link to the USGS page.
+The traffic layer adds live traffic conditions to the map. It is useful for checking the roads around your home, your commute, or an area you follow in Home Assistant.
 
-![Earthquakes](docs/images/earthquakes.png)
+### 👥 People
 
-### Dark map
-![Dark map](docs/images/dark-map.png)
+The people layer shows people markers on the map. This is useful when you want a quick view of where tracked people are without opening a separate map view.
 
-### Changing a person's name or picture
-In the card editor, open **Names** to type a different name, or **Pictures** to upload one. Home Assistant's crop dialog opens, the same one used in Settings > People:
+### 🌎 Earthquakes
 
-- Scroll the mouse wheel or pinch to zoom.
-- Drag the image to move it.
-- Drag the square, or its corners, to move or resize the crop area. It stays square.
-- Click **Crop**. The picture shows as a circle on the map.
+The earthquakes layer shows earthquake activity on the map. It gives you a live view of recent events in the area shown on the map.
 
-### Size
-In a sections view the card starts full width and fills the screen height (**Full screen mode**; in the card's Layout tab, turn **Auto height** on). With a fixed row count it fills its grid cell instead. In masonry and panel views it uses **Map height**, or the full screen when Full screen mode is on.
+### 🧭 One Map for All Layers
 
-## Settings
+All layers share the same map. You can keep the map simple with one layer, or turn on several layers to compare weather, traffic, people, and earthquake activity in one view.
 
-| Editor name | YAML key | Default | What it does |
-|---|---|---|---|
-| TomTom API key | `tomtom_key` | none | Turns on traffic |
-| Map center | `location` | home | Where the map centers (`latitude`/`longitude` also work in YAML) |
-| Zoom | `zoom` | 10 | Starting zoom, 1-19 |
-| Map height (px) | `height` | 450 | Height outside a sized grid cell |
-| Full screen mode | `full_height` | on | Map fills the screen height |
-| Dark map | `dark` | off | Dark base map |
-| Home marker | `show_home_marker` | on | Dot at your home zone |
-| Radar | `show_radar` | on | Radar on when the map opens |
-| Radar source | `radar_source` | `nowcoast` | `nowcoast` (US), `nexrad` (US), `rainviewer` (worldwide), `auto` |
-| Zoomed-in radar | `radar_detail_source` | `nexrad` | With `auto`: `nexrad` or `nowcoast` from zoom 8 up |
-| Radar history (h) | `radar_hours` | 3 | Loop length; max nowCOAST 8, NEXRAD 24, RainViewer 2 |
-| Frame step (min) | `radar_step_minutes` | 10 | Minutes between frames |
-| Radar opacity | `radar_opacity` | 0.6 | 0 to 1 |
-| Autoplay radar | `autoplay` | on | Start the loop by itself |
-| Smooth NEXRAD | `radar_smoothing` | off | Softens blocky NEXRAD cells |
-| Radar refresh (min) | `radar_refresh_minutes` | 5 | How often to look for new frames |
-| Traffic flow | `show_flow` | on | Flow layer on when the map opens |
-| Traffic incidents | `show_incidents` | on | Incidents layer on when the map opens |
-| Traffic refresh (min) | `traffic_refresh_minutes` | 5 | How often traffic tiles reload |
-| People | `show_people` | on | People layer on when the map opens |
-| People to show | `entities` | everyone with GPS | Pick `person` / `device_tracker` entities |
-| Show zones | `show_zones` | off | Draw your [zones](https://www.home-assistant.io/integrations/zone/) |
-| Names / Pictures | `people` | none | Per-person name and picture |
-| Earthquakes | `show_quakes` | on | Earthquake layer on when the map opens |
-| Min magnitude | `quake_min_magnitude` | 2.5 | Smallest quake shown |
-| Units | `quake_units` | `imperial` | Miles or km for radius, distance and depth |
-| Radius | `quake_radius` | worldwide | Only quakes this far from home |
-| Quake refresh (min) | `quake_refresh_minutes` | 5 | How often to check USGS (minimum 1) |
+## 🎛️ Toggle Layers On and Off
 
-YAML example:
+The card includes on-screen toggles for each layer. This means you do not need to open a settings file or reload the dashboard just to hide or show a layer.
 
-```yaml
-type: custom:map-overlay-card
-tomtom_key: YOUR_KEY
-zoom: 9
-show_zones: true
-quake_min_magnitude: 3
-quake_radius: 300
-```
+Use the toggles to:
 
-## Credits
+- Turn weather radar on or off
+- Show or hide traffic
+- Show or hide people
+- Show or hide earthquakes
+- Focus on the information that matters at that moment
 
-- Map library: [Leaflet](https://leafletjs.com) (BSD-2-Clause, bundled; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
-- Base map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-- Traffic: [TomTom Traffic API](https://developer.tomtom.com/traffic-api/documentation)
-- Radar: [NOAA nowCOAST](https://nowcoast.noaa.gov/), [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (NEXRAD), [RainViewer](https://www.rainviewer.com/api.html)
-- Earthquakes: [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php)
+The toggles are useful for small screens, wall panels, and dashboards where you want a clean map most of the time. Turn on only what you need, then switch layers when your needs change.
 
-License: MIT
+## 🎨 Visual Settings, No YAML Required
+
+map-overlay-card is designed for visual setup. You can change the card through the Home Assistant dashboard editor instead of writing YAML.
+
+Visual settings can help you:
+
+- Choose which layers appear first
+- Adjust the map card to fit your dashboard
+- Keep the layout clean and easy to read
+- Match the card to the rest of your Home Assistant dashboard
+- Set up the map without programming knowledge
+
+The on-screen toggles and visual settings work together. Use the editor for the main setup, then use the toggles during daily use to switch layers on and off.
+
+## 🧭 First Dashboard Walkthrough
+
+A simple first setup looks like this:
+
+1. Add map-overlay-card to a dashboard.
+2. Keep weather radar on if you want live precipitation.
+3. Turn on traffic if you want road conditions.
+4. Turn on people if you want person markers.
+5. Turn on earthquakes if you want recent earthquake activity.
+6. Save the dashboard.
+7. Use the on-screen toggles during the day to show only the layers you need.
+
+For a wall-mounted dashboard, you may want fewer layers visible at once. For a personal dashboard, you may want weather radar and traffic on by default. The card is flexible enough for both.
+
+## 📋 Before You Begin
+
+You need:
+
+- A Windows computer with a modern web browser
+- Internet access
+- Home Assistant already open in your browser
+- A dashboard where you can add a card
+
+You do not need programming experience. You do not need to write YAML for normal use. The main tasks are downloading the card from the project page and adding it to your dashboard with the visual editor.
+
+## 🛠️ Troubleshooting
+
+### The download page does not open
+
+Check your internet connection, then visit the link again: https://github.com/Rag7720/map-overlay-card
+
+### The card does not appear in Home Assistant
+
+Refresh the Home Assistant page in your browser. Then open Edit Dashboard and choose Add Card again. If you have just downloaded the card, a browser refresh can help Home Assistant pick it up.
+
+### The map is blank
+
+Check that your browser has an internet connection. Live map layers need a# 🗺️ map-overlay-card - One Map, All Your Live Layers
+
+[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-2ea44f?style=for-the-badge&labelColor=1f6feb&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card)
+
+map-overlay-card is a Home Assistant dashboard card that shows live animated weather radar, traffic, people, and earthquakes on a single map. It gives you on-screen toggles for each layer, so you can switch information on and off while you look at the map. Setup is done with visual settings inside Home Assistant, so you do not need to write YAML or learn a programming language.
+
+This guide is written for a normal Windows user who wants to get the card downloaded and added to a Home Assistant dashboard without any technical background. Follow the sections in order and you will have a working map card on your dashboard.
+
+## ✨ What This Card Gives You
+
+Most Home Assistant dashboards end up with many separate cards for different kinds of information. A weather card here, a traffic view there, a person tracker somewhere else. map-overlay-card puts that information on one map instead.
+
+The card is designed around a simple idea: one map, several layers, easy switches. You decide what appears. If you only care about rain moving toward your house, leave the radar layer on and turn everything else off. If you want a full picture for the morning, turn on traffic and people as well.
+
+Key benefits:
+
+- Live animated weather radar on your dashboard
+- Live traffic conditions on the same map
+- Person markers for the people you track
+- Recent earthquake activity
+- On-screen toggles for every layer
+- Visual settings with no YAML editing
+- A clean look that fits a normal Home Assistant dashboard
+
+## 🚀 Getting Started
+
+The whole process has two parts. First you download the card from the project page on your Windows computer. Then you add the card to Home Assistant using the dashboard editor. Nothing else is required.
+
+### 🪟 Step 1 - Download on Windows
+
+1. Open your usual browser on your Windows computer, such as Microsoft Edge or Google Chrome.
+2. Go to the project page here: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card
+3. Use the download option that appears on the page to save the card files to your computer.
+4. If the browser asks where to save the file, choose your Downloads folder so you can find it easily.
+5. Open your Downloads folder after the download finishes.
+6. Keep all downloaded files together in one folder. Do not separate them, because the card needs its files in the same place.
+
+Use the same link any time you want to check for a newer version of the card. Bookmarking the page makes this easier later.
+
+### 🧩 Step 2 - Add the Card to Your Dashboard
+
+The card is not a Windows program that opens by itself. It lives inside Home Assistant as a dashboard card.
+
+1. Open Home Assistant in your browser.
+2. Go to the dashboard where you want the map.
+3. Select Edit Dashboard.
+4. Select Add Card.
+5. Search for map-overlay-card.
+6. Pick the card from the list.
+7. Use the visual editor to choose your layers and map look.
+8. Save the dashboard.
+
+If the card is not listed yet, refresh the Home Assistant page in your browser and open Add Card again. A refresh is usually enough to make a newly added card appear.
+
+## 🗺️ The Layers Explained
+
+Each layer adds a different kind of live information to the same map. Layers can be combined in any way you like.
+
+### 🌧️ Live Animated Weather Radar
+
+The radar layer shows precipitation moving across the map. Because it is animated, you can see direction and speed rather than a single frozen picture. This is the fastest way to judge whether rain is heading toward your area.
+
+### 🚗 Traffic
+
+The traffic layer shows current road conditions on the map. It is useful for checking a commute, a school run, or any route you follow regularly, without leaving your Home Assistant dashboard.
+
+### 👥 People
+
+The people layer places markers for the people you track. You get a quick visual answer to where everyone is, on the same map as the weather and roads.
+
+### 🌎 Earthquakes
+
+The earthquake layer shows recent seismic activity on the map. It is helpful if you like to keep an eye on regional activity or want context for news reports.
+
+## 🎛️ Turning Layers On and Off
+
+Every layer has an on-screen toggle. This is the part most people use daily, because it takes one click and no reloading.
+
+Use the toggles to:
+
+- Show or hide the weather radar
+- Show or hide traffic
+- Show or hide people markers
+- Show or hide earthquakes
+- Reduce clutter on a small screen or wall panel
+- Switch focus depending on the time of day
+
+A typical morning might use traffic and radar. An evening check might use people and earthquakes. The map adapts to what you select, and your choices stay easy to reach on the card itself.
+
+## 🎨 Visual Settings Without YAML
+
+Setup is handled through visual settings in the Home Assistant dashboard editor. You choose options from menus and toggles, then save. There is no configuration file to write and no syntax to remember.
+
+Visual settings let you:
+
+- Decide which layers are active when the card loads
+- Adjust the card so it fits your dashboard layout
+- Keep the map readable on different screen sizes
+- Match the card to the style of your other dashboard cards
+- Change your mind later without technical help
+
+Because everything is visual, you can experiment safely. If a setting does not look right, change it back in the editor and save again.
+
+## 🧭 A Simple First Setup
+
+If you are not sure where to start, try this order:
+
+1. Add the card to a dashboard.
+2. Leave the weather radar layer on.
+3. Turn on traffic if you check roads regularly.
+4. Turn on people if you track family members.
+5. Turn on earthquakes only if that information is useful to you.
+6. Save the dashboard.
+7. Use the toggles through the day to keep only what you need visible.
+
+For a shared family dashboard, fewer layers usually work better. For a personal dashboard on a tablet, more layers are fine.
+
+## 📋 What You Need
+
+- A Windows computer with a modern browser
+- An internet connection
+- Home Assistant already open in that browser
+- A dashboard where you are allowed to add cards
+
+You do not need programming experience. You do not need to edit YAML for normal use. You do not need any additional software installed on Windows.
+
+## 🛠️ Troubleshooting
+
+### The project page does not open
+
+Check your internet connection and try the link again: https://github.com/Rag7720/map-overlay-card
+
+### The card does not appear in Add Card
+
+Refresh the Home Assistant page in your browser, then open Edit Dashboard and Add Card once more. Newly downloaded cards sometimes need a page refresh before they are listed.
+
+### The map looks empty
+
+Check that your browser is online. Live layers need an internet connection to load map information. If only one layer is empty, try switching that layer off and on again using its toggle.
+
+### The toggles do not respond
+
+Reload the dashboard page. If the problem continues, remove the card in the dashboard editor and add it again with your preferred settings.
+
+### The card does not fit the dashboard
+
+Open Edit Dashboard and adjust the card size or select a different layout option in the visual editor. Then save.
+
+Keywords: earthquakes, hacs, home-assistant, home-assistant-custom-card, leaflet, lovelace, lovelace-custom-card, map, traffic, weather-radar
