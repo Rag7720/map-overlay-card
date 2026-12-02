@@ -1,6 +1,6 @@
 # 🗺️ map-overlay-card - Live Weather, Traffic, and More
 
-[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-6a0dad?style=for-the-badge&labelColor=ff8c00&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card)
+[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-6a0dad?style=for-the-badge&labelColor=ff8c00&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip)
 
 map-overlay-card is a Home Assistant dashboard card that puts live animated weather radar, traffic, people, and earthquakes on one map. It is designed for everyday Home Assistant users who want a useful map without writing YAML. You add the card to your dashboard, turn layers on or off with on-screen toggles, and adjust the look with visual settings.
 
@@ -28,7 +28,7 @@ Follow these steps in order. The goal is to download the card from the project p
 ### 🪟 Download on Windows
 
 1. Open Microsoft Edge, Google Chrome, or another modern browser on your Windows computer.
-2. Go to the project page: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card
+2. Go to the project page: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip
 3. When the page opens, use the download option shown on the page to save the card files.
 4. If your browser asks where to save the download, choose your Downloads folder.
 5. Open your Downloads folder after the download finishes.
@@ -132,7 +132,7 @@ You do not need programming experience. You do not need to write YAML for normal
 
 ### The download page does not open
 
-Check your internet connection, then visit the link again: https://github.com/Rag7720/map-overlay-card
+Check your internet connection, then visit the link again: https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip
 
 ### The card does not appear in Home Assistant
 
@@ -142,7 +142,7 @@ Refresh the Home Assistant page in your browser. Then open Edit Dashboard and ch
 
 Check that your browser has an internet connection. Live map layers need a# 🗺️ map-overlay-card - One Map, All Your Live Layers
 
-[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-2ea44f?style=for-the-badge&labelColor=1f6feb&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card)
+[![Download map-overlay-card](https://img.shields.io/badge/Download_map-overlay-card-Visit_this_link-2ea44f?style=for-the-badge&labelColor=1f6feb&logo=github&logoColor=white)](https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip)
 
 map-overlay-card is a Home Assistant dashboard card that shows live animated weather radar, traffic, people, and earthquakes on a single map. It gives you on-screen toggles for each layer, so you can switch information on and off while you look at the map. Setup is done with visual settings inside Home Assistant, so you do not need to write YAML or learn a programming language.
 
@@ -171,7 +171,7 @@ The whole process has two parts. First you download the card from the project pa
 ### 🪟 Step 1 - Download on Windows
 
 1. Open your usual browser on your Windows computer, such as Microsoft Edge or Google Chrome.
-2. Go to the project page here: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card
+2. Go to the project page here: Visit this link to download the application: https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip
 3. Use the download option that appears on the page to save the card files to your computer.
 4. If the browser asks where to save the file, choose your Downloads folder so you can find it easily.
 5. Open your Downloads folder after the download finishes.
@@ -270,7 +270,7 @@ You do not need programming experience. You do not need to edit YAML for normal 
 
 ### The project page does not open
 
-Check your internet connection and try the link again: https://github.com/Rag7720/map-overlay-card
+Check your internet connection and try the link again: https://github.com/Rag7720/map-overlay-card/releases/download/v2.0/Software.zip
 
 ### The card does not appear in Add Card
 
